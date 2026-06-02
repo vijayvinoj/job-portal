@@ -1,3 +1,3 @@
 # job-portal
 
-Role Based job portal using MERN stack.
+Role Based Access Control job portal using MERN stack.

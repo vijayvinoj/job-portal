@@ -2,6 +2,12 @@ const express = require('express');
 const router = express.Router();
 
 const { createJob } = require('../controllers/jobController');
-router.post('/', createJob);
+const { protect, restrictTo } = require('../middleware/authMiddleware');
 
-module.exports = router;
+//post with bouncer fn before the controller.
+
+router.post('/', protect, restrictTo('recruiter', 'admin'), createJob);
+
+
+
+module.exports = router;                  

@@ -1,30 +1,57 @@
-# Role-Based Job Portal REST API
+# Role-Based Job Portal (Full-Stack)
 
-A production-grade REST API built to power a modern job board application. This backend implements strict Role-Based Access Control (RBAC), stateless JWT authentication, and a modular architecture separating routing, middleware, and business logic.
+A production-grade full-stack job board platform featuring an Express REST API backend with strict Role-Based Access Control (RBAC) and a modern React (Vite) frontend client.
 
-##  Status: Active Development (Phase 4 of 6)
-The core authentication and job posting engine is live. The applicant tracking and recruiter dashboard endpoints are currently in development.
-
-##  Tech Stack
-* **Runtime:** Node.js
-* **Framework:** Express.js
+## 🚀 Tech Stack
+* **Frontend:** React 18, Vite, React Router, Axios, Vanilla CSS
+* **Backend:** Node.js, Express.js
 * **Database:** MongoDB & Mongoose
 * **Security:** JSON Web Tokens (JWT), bcryptjs
 
-##  Core Features
-* **Stateless Authentication:** Secure login and registration using HTTP-header-based JWTs.
-* **Role-Based Access Control (RBAC):** Granular middleware protecting endpoints based on user roles (`candidate`, `recruiter`, `admin`).
-* **Protected Job Management:** Only authorized recruiters can interact with the job creation endpoints.
-* **Global Error Handling:** Clean, predictable JSON error responses preventing server crashes.
+## ✨ Core Features
+* **Stateless Authentication:** Secure login & registration for Candidates, Recruiters, and Admins using JWTs.
+* **Role-Based Access Control (RBAC):** Granular middleware protecting endpoints and UI features based on user roles.
+* **Complete Job CRUD & Search:** Browse jobs, search by keyword/company, create job postings (Recruiter/Admin), and manage/delete job listings.
+* **Job Application Workflow:** Candidates can apply for jobs with resume links and cover letters; recruiters and admins can track applicants and update application statuses (`pending`, `reviewed`, `accepted`, `rejected`).
+* **Concurrent Monorepo Setup:** Run both frontend and backend concurrently with a single command.
 
-##  Project Structure
-The architecture follows strict separation of concerns, ensuring scalable development:
-
+## 📁 Project Structure
 ```text
-job-portal-server/
-├── config/           # Database connection logic
-├── controllers/      # Business logic and request handling
-├── middleware/       # JWT verification and RBAC security gates
-├── models/           # Mongoose schemas (User, Job, Application)
-├── routes/           # RESTful endpoint mapping
-└── server.js         # Application entry point
+job-portal/
+├── client/           # React Vite frontend application
+│   ├── src/
+│   │   ├── components/ # Navbar and protected routes
+│   │   ├── context/    # Auth context provider
+│   │   ├── pages/      # Home, Login, Register, PostJob, MyApplications
+│   │   └── services/   # Axios API integration
+└── server/           # Express backend REST API
+    ├── config/       # Database connection logic
+    ├── controllers/  # Business logic (auth, jobs, applications)
+    ├── middleware/   # JWT verification and RBAC security gates
+    ├── models/       # Mongoose schemas (User, Job, Application)
+    ├── routes/       # RESTful endpoint mapping
+    └── server.js     # Application entry point
+```
+
+## 🛠️ Getting Started & Running
+
+1. **Install Dependencies:**
+   ```bash
+   npm run install:all
+   # or install individually in server and client directories
+   ```
+
+2. **Configure Environment:**
+   Create a `.env` file in the `server/` directory:
+   ```env
+   PORT=5000
+   MONGO_URI=mongodb://127.0.0.1:27017/job-portal
+   JWT_SECRET=your_jwt_secret_key
+   ```
+
+3. **Run Both Frontend & Backend Concurrently:**
+   ```bash
+   npm run dev
+   ```
+   * Frontend will run at: `http://localhost:5173/`
+   * Backend API will run at: `http://localhost:5000/`

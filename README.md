@@ -1,4 +1,4 @@
-# Role-Based Job Portal (Full-Stack)
+# Role-Based Job Portal 
 
 A production-grade, full-stack job board platform featuring an Express REST API backend with strict Role-Based Access Control (RBAC), secure JWT authentication, and a modern React (Vite) frontend client.
 

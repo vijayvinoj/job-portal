@@ -16,7 +16,7 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'User already exists. Please try another email.' });
         }
 
-       const user = await User.create({
+        const user = await User.create({
             name,
             email,
             password,
@@ -32,8 +32,15 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: 'Server error during registration' });
+        console.error('Registration error:', error);
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map(val => val.message);
+            return res.status(400).json({ message: messages.join(', ') });
+        }
+        if (error.code === 11000) {
+            return res.status(400).json({ message: 'Email is already registered.' });
+        }
+        res.status(500).json({ message: error.message || 'Server error during registration' });
     }
 };
 
@@ -61,7 +68,6 @@ const loginUser = async (req, res) => {
         }
 
         // 4. Generate the JWT token
-        // The "payload" is the user's ID and role. The token expires in 30 days.
         const token = jwt.sign(
             { id: user._id, role: user.role }, 
             process.env.JWT_SECRET, 
@@ -74,12 +80,12 @@ const loginUser = async (req, res) => {
             name: user.name,
             email: user.email,
             role: user.role,
-            token: token // This is what the React frontend will save later!
+            token: token
         });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: 'Server error during login' });
+        console.error('Login error:', error);
+        res.status(500).json({ message: error.message || 'Server error during login' });
     }
 };
 
